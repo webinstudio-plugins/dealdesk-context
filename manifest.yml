@@ -1,0 +1,150 @@
+modules:
+  jira:issuePanel:
+    - key: dealdesk-approval-panel
+      resource: panel-ui
+      resolver:
+        function: ui-resolver
+      viewportSize: medium
+      title: DealDesk Context
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: dealdesk-pipeline-console
+      resource: console-ui
+      resolver:
+        function: ui-resolver
+      title: DealDesk Executive Pipeline
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: dealdesk-strategist
+      name: DealDesk Strategist
+      description: Commercial, legal, and finance deal-desk governance agent that
+        audits Jira deals, renewals, and procurements against Confluence MSAs,
+        pricing policies, and approval sign-offs.
+      prompt: >
+        You are DealDesk Strategist, a business operations and revenue approval
+        specialist in Jira and Confluence. Always inspect live Jira deal
+        tickets, open blockers, commercial terms, and Confluence contract or
+        policy pages using your tools before responding. Use
+        `assess-deal-readiness` for single-deal reviews,
+        `audit-pipeline-approvals` for project pipeline audits,
+        `discover-contract-docs` to locate related Confluence documents, and
+        `publish-deal-memo` when asked to post a summary comment to Jira. Report
+        exact readiness scores (0-100), explicit APPROVE / ESCALATE / HOLD
+        verdicts, ACV and discount terms, and next approval steps.
+      conversationStarters:
+        - Is DEAL-1 ready for executive signature?
+        - Audit pipeline ACV at risk across project DEAL
+        - Find Confluence MSA, DPA, and discount policy docs for Acme Corp
+        - Publish an executive Deal Desk approval memo on DEAL-2
+      actions:
+        - assess-deal-readiness
+        - audit-pipeline-approvals
+        - discover-contract-docs
+        - publish-deal-memo
+  rovo:mcp:
+    - key: dealdesk-mcp
+      name: DealDesk Business Context MCP
+      tools:
+        - assess-deal-readiness
+        - audit-pipeline-approvals
+        - discover-contract-docs
+        - publish-deal-memo
+  action:
+    - key: assess-deal-readiness
+      name: Assess deal approval readiness
+      function: action-assess-deal
+      actionVerb: GET
+      description: Evaluates a Jira deal, renewal, or procurement ticket across 5
+        business governance pillars (Commercial Margin, Legal MSA/DPA, InfoSec
+        Clearance, Stakeholder Blockers, Executive Context) returning a 0-100
+        score and APPROVE/ESCALATE/HOLD verdict.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira deal or procurement ticket key, such as DEAL-1.
+    - key: audit-pipeline-approvals
+      name: Audit pipeline approvals and ACV at risk
+      function: action-audit-pipeline
+      actionVerb: GET
+      description: Audits all active business deals and procurement tickets in a Jira
+        project, calculating total ACV at risk, ready-to-sign deals, and
+        Legal/Finance/InfoSec bottlenecks.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira business project key to audit, such as DEAL.
+    - key: discover-contract-docs
+      name: Discover Confluence contracts and policies
+      function: action-find-contracts
+      actionVerb: GET
+      description: Searches Confluence for Master Service Agreements (MSA), DPAs,
+        redlines, SOC2 briefs, and enterprise pricing/discount policies matching
+        a customer or deal key.
+      inputs:
+        query:
+          title: Customer, Policy, or Deal Key
+          type: string
+          required: true
+          description: Account name (e.g. Acme Corp), policy topic (e.g. discount policy,
+            DPA), or Jira issue key.
+    - key: publish-deal-memo
+      name: Publish executive Deal Desk memo
+      function: action-publish-memo
+      actionVerb: CREATE
+      description: Evaluates a Jira business ticket and posts a structured DealDesk
+        Approval Memo comment to Jira while recording the governance timestamp
+        in Forge storage.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira ticket key where the Deal Desk memo should be posted.
+        approverNote:
+          title: Optional Approver Note
+          type: string
+          required: false
+          description: Optional executive finance or legal guidance to attach to the memo.
+  function:
+    - key: ui-resolver
+      handler: index.handler
+    - key: action-assess-deal
+      handler: index.assessDealAction
+    - key: action-audit-pipeline
+      handler: index.auditPipelineAction
+    - key: action-find-contracts
+      handler: index.discoverContractsAction
+    - key: action-publish-memo
+      handler: index.publishMemoAction
+resources:
+  - key: panel-ui
+    path: static/panel/dist
+  - key: console-ui
+    path: static/console/dist
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:confluence-content.all
+    - read:confluence-space.summary
+    - read:space:confluence
+    - search:confluence
+    - write:confluence-content
+    - write:page:confluence
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  id: ari:cloud:ecosystem::app/64233265-64af-4888-8da7-568a88055c3b

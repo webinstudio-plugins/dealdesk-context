@@ -1,0 +1,94 @@
+:root {
+  --bg: #f8faf9;
+  --card: #ffffff;
+  --ink: #0f1f1a;
+  --muted: #52675f;
+  --line: #d9e5df;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --crimson: #b91c1c;
+  --crimson-soft: #fef2f2;
+  --slate: #1e293b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.dd-shell { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.dd-loading { padding: 20px; text-align: center; color: var(--muted); font-weight: 500; }
+.dd-hero {
+  background: linear-gradient(135deg, #0b261f 0%, #134035 100%);
+  color: #f8faf9;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.dd-hero-left { display: flex; flex-direction: column; gap: 4px; }
+.dd-eyebrow { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #86efac; font-weight: 700; }
+.dd-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dd-verdict {
+  font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.06em;
+}
+.dd-verdict.APPROVE { background: #10b981; color: #042f2e; }
+.dd-verdict.ESCALATE { background: #f59e0b; color: #451a03; }
+.dd-verdict.HOLD { background: #ef4444; color: #ffffff; }
+.dd-metrics { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #d1fae5; margin-top: 2px; }
+.dd-metrics strong { color: #ffffff; }
+.dd-score-ring {
+  min-width: 64px; height: 64px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.22);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.08);
+}
+.dd-score-num { font-size: 20px; font-weight: 800; line-height: 1; }
+.dd-score-sub { font-size: 10px; color: #a7f3d0; }
+.dd-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+}
+.dd-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  margin-bottom: 10px;
+}
+.dd-gate-list { display: flex; flex-direction: column; gap: 8px; }
+.dd-gate {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
+  padding: 8px 10px; border-radius: 8px; border: 1px solid #e6efe9; background: #fbfdfc;
+}
+.dd-gate-name { font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.dd-dept { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e8f1ed; color: #24473b; }
+.dd-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.dd-pill.PASS { background: var(--emerald-soft); color: var(--emerald); }
+.dd-pill.WARN { background: var(--amber-soft); color: var(--amber); }
+.dd-pill.HOLD { background: var(--crimson-soft); color: var(--crimson); }
+.dd-gate-detail { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.dd-signoff-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.dd-btn {
+  border: 1px solid var(--line); background: #ffffff; color: var(--ink);
+  font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+}
+.dd-btn:hover { background: #f1f7f4; }
+.dd-btn.active { background: var(--emerald); color: #ffffff; border-color: var(--emerald); }
+.dd-btn.primary { background: #0f3d30; color: #ffffff; border-color: #0f3d30; }
+.dd-btn.primary:hover { background: #092c22; }
+.dd-btn:disabled { opacity: 0.6; cursor: wait; }
+.dd-docs { display: flex; flex-direction: column; gap: 6px; }
+.dd-doc-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 9px; border-radius: 7px; background: #f5f9f7; border: 1px solid #e3ece7;
+}
+.dd-doc-title { font-weight: 600; color: #0f3d30; }
+.dd-doc-space { font-size: 11px; color: var(--muted); }
+.dd-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dd-toast { font-size: 12px; padding: 7px 10px; border-radius: 7px; background: var(--emerald-soft); color: var(--emerald); font-weight: 600; }
+.dd-error { font-size: 12px; padding: 10px; border-radius: 8px; background: var(--crimson-soft); color: var(--crimson); }

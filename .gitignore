@@ -1,0 +1,5 @@
+node_modules/
+static/*/dist/
+.DS_Store
+*.log
+*.mp4
