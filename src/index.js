@@ -1,6 +1,6 @@
-import Resolver from "@forge/resolver";
-import api, { route } from "@forge/api";
-import { kvs } from "@forge/kvs";
+import ResolverPkg from "@forge/resolver";
+import * as ForgeApiPkg from "@forge/api";
+import * as ForgeKvsPkg from "@forge/kvs";
 import {
   buildConfluenceApprovalHtml,
   buildDealMemoAdf,
@@ -8,6 +8,20 @@ import {
   buildSearchKeywords,
   evaluateDealContext,
 } from "./engine.js";
+
+const Resolver =
+  typeof ResolverPkg === "function"
+    ? ResolverPkg
+    : typeof ResolverPkg?.default === "function"
+      ? ResolverPkg.default
+      : ResolverPkg?.default?.default;
+const api = ForgeApiPkg.default?.asUser
+  ? ForgeApiPkg.default
+  : ForgeApiPkg.api?.asUser
+    ? ForgeApiPkg.api
+    : ForgeApiPkg.default?.default || ForgeApiPkg;
+const route = ForgeApiPkg.route || ForgeApiPkg.default?.route;
+const kvs = ForgeKvsPkg.kvs || ForgeKvsPkg.default?.kvs || ForgeKvsPkg.default || ForgeKvsPkg;
 
 const resolver = new Resolver();
 
