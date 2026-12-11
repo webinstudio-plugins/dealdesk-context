@@ -1,4 +1,4 @@
-import ResolverPkg from "@forge/resolver";
+import * as ResolverPkg from "@forge/resolver";
 import * as ForgeApiPkg from "@forge/api";
 import * as ForgeKvsPkg from "@forge/kvs";
 import {
@@ -10,18 +10,18 @@ import {
 } from "./engine.js";
 
 const Resolver =
-  typeof ResolverPkg === "function"
-    ? ResolverPkg
-    : typeof ResolverPkg?.default === "function"
-      ? ResolverPkg.default
-      : ResolverPkg?.default?.default;
-const api = ForgeApiPkg.default?.asUser
+  typeof ResolverPkg?.default === "function"
+    ? ResolverPkg.default
+    : typeof ResolverPkg?.default?.default === "function"
+      ? ResolverPkg.default.default
+      : ResolverPkg;
+const api = ForgeApiPkg?.default?.asUser
   ? ForgeApiPkg.default
-  : ForgeApiPkg.api?.asUser
-    ? ForgeApiPkg.api
-    : ForgeApiPkg.default?.default || ForgeApiPkg;
-const route = ForgeApiPkg.route || ForgeApiPkg.default?.route;
-const kvs = ForgeKvsPkg.kvs || ForgeKvsPkg.default?.kvs || ForgeKvsPkg.default || ForgeKvsPkg;
+  : ForgeApiPkg?.default?.default?.asUser
+    ? ForgeApiPkg.default.default
+    : ForgeApiPkg;
+const route = ForgeApiPkg?.route || ForgeApiPkg?.default?.route;
+const kvs = ForgeKvsPkg?.kvs || ForgeKvsPkg?.default?.kvs || ForgeKvsPkg?.default;
 
 const resolver = new Resolver();
 
